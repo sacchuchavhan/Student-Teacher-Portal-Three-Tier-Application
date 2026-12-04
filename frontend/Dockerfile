@@ -5,7 +5,7 @@
 
 # # Copy dependencies and install
 # COPY package*.json ./
-# RUN npm ci && npm install serve @chakra-ui/icons
+# RUN npm install && npm install serve @chakra-ui/icons
 
 # # Copy the rest of the project
 # COPY . .
@@ -31,7 +31,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install all dependencies in one layer
-RUN npm ci
+RUN npm install
 
 # Copy the rest of the project files
 COPY . .
