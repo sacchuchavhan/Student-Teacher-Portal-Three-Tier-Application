@@ -1,34 +1,49 @@
+
+cat > Jenkinsfile <<'EOF'
 pipeline {
     agent any
 
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
     environment {
-        DOCKER_USER = "sacchuchavhan2004"
-        BACKEND_IMAGE = "sacchuchavhan2004/student-teacher-backend:latest"
-        FRONTEND_IMAGE = "sacchuchavhan2004/student-teacher-frontend:latest"
+        DOCKER_BUILDKIT = '1'
+        BACKEND_IMAGE = 'sacchuchavhan2004/student-teacher-backend:latest'
+        FRONTEND_IMAGE = 'sacchuchavhan2004/student-teacher-frontend:latest'
     }
 
     stages {
 
-        stage('Git Clone') {
+        stage('Git Checkout') {
             steps {
-                git branch: 'master',
-                    url: 'https://github.com/AmanPathak-DevOps/Student-Teacher-Portal-Three-Tier-Application.git'
+                checkout scm
             }
         }
 
         stage('Build Backend') {
             steps {
-                sh 'docker build -t $BACKEND_IMAGE ./backend'
+                sh '''
+                    docker build \
+                    -t "$BACKEND_IMAGE" \
+                    ./backend
+                '''
             }
         }
 
         stage('Build Frontend') {
             steps {
-                sh 'docker build --build-arg REACT_APP_API_BASE_URL= -t $FRONTEND_IMAGE ./frontend'
+                sh '''
+                    docker build \
+                    --build-arg REACT_APP_API_BASE_URL= \
+                    -t "$FRONTEND_IMAGE" \
+                    ./frontend
+                '''
             }
         }
 
-        stage('Docker Hub Login') {
+        stage('Docker Hub Push') {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-creds',
@@ -36,29 +51,27 @@ pipeline {
                     passwordVariable: 'DOCKER_PASSWORD'
                 )]) {
                     sh '''
-                        echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+                        set +x
+                        echo "$DOCKER_PASSWORD" | docker login \
+                        -u "$DOCKER_USERNAME" --password-stdin
+
+                        docker push "$BACKEND_IMAGE"
+                        docker push "$FRONTEND_IMAGE"
+
+                        docker logout
                     '''
                 }
-            }
-        }
-
-        stage('Push Images') {
-            steps {
-                sh '''
-                    docker push $BACKEND_IMAGE
-                    docker push $FRONTEND_IMAGE
-                '''
             }
         }
 
         stage('Deploy Application') {
             steps {
                 sh '''
-                    docker compose down
-                    docker compose pull
-                    docker compose up -d
+                    docker compose pull backend frontend
+                    docker compose up -d --no-build
                 '''
             }
         }
     }
 }
+EOF
