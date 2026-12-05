@@ -51,7 +51,7 @@ Student-Teacher-Portal/
 ![Homepage](assets/Screenshot%202026-12-05%20190612.png)
 
 ### Student Dashboard
-![Student Dashboard](assets/Screenshot%2026-12-05%192806.png)
+![Student Dashboard](assets/Screenshot%202026-12-05%20192806.png)
 
 ### Teacher Dashboard
 ![Teacher Dashboard](assets/screenshots/teacher-dashboard.png)
