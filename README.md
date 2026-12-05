@@ -54,7 +54,7 @@ Student-Teacher-Portal/
 ![Student Dashboard](assets/Screenshot%202026-12-05%20192806.png)
 
 ### Teacher Dashboard
-![Teacher Dashboard](assets/screenshots/teacher-dashboard.png)
+![Teacher Dashboard](assets/Screenshot%202026-12-05%20193848.png)
 
 ## Deployment Steps
 
