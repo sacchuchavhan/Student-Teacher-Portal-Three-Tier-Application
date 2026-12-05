@@ -48,7 +48,7 @@ Student-Teacher-Portal/
 ## Application Screenshots
 
 ### Homepage
-assets/Screenshot%202026-12-05%20190612.png
+![Homepage](assets/Screenshot%202026-12-05%20190612.png)
 
 ### Student Dashboard
 ![Student Dashboard](assets/screenshots/student-dashboard.png)
